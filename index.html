@@ -1,1 +1,389 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>රන් සහල් | Ran Sahal App</title>
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-dark: #9e7b18;
+      --bg: #f8f6f0;
+      --card: #ffffff;
+      --text: #1f2421;
+      --muted: #5f6761;
+      --accent: #1b5e20;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans Sinhala", "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #e9e5d8;
+      display: flex;
+      justify-content: center;
+      padding: 20px 10px;
+      color: var(--text);
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg);
+      border-radius: 28px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      border: 6px solid #1c1f1d;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 65%, #3b8c3f 100%);
+      color: #fff;
+      padding: 18px 18px 22px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffe885;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 232, 133, 0.6);
+      color: #fff3b0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .banner {
+      margin: 14px;
+      background: linear-gradient(120deg, #fffdf5, #fff3c4);
+      border: 1px solid #ecd27a;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .banner h3 {
+      font-size: 1rem;
+      color: #6f5206;
+      margin-bottom: 4px;
+    }
+
+    .banner p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .section-title {
+      padding: 4px 16px 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .product-list {
+      padding: 0 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      border: 1px solid #ece8da;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .product-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .price-tag {
+      background: #fdf6dc;
+      color: var(--gold-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 9px;
+      border-radius: 10px;
+      white-space: nowrap;
+      border: 1px solid #ebd281;
+    }
+
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid #d5d0c0;
+      background: #faf9f5;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .add-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: #144717;
+    }
+
+    .cart-box {
+      margin: 0 14px 18px;
+      background: #ffffff;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: #5d4404;
+    }
+
+    .cart-items {
+      font-size: 0.83rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #e5e0cf;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin: 8px 0 12px;
+      color: var(--accent);
+    }
+
+    .order-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #c79b1e, #e0b83d);
+      color: #1c1808;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #1b5e20;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <header class="app-header">
+      <div class="top-row">
+        <div>
+          <div class="brand-title">🌾 රන් සහල්</div>
+          <div class="brand-sub">Ran Sahal • Pure & Quality Rice</div>
+        </div>
+        <span class="badge">Sri Lanka</span>
+      </div>
+    </header>
+
+    <div class="banner">
+      <h3>පිරිසිදු ගුණයෙන් යුත් රන් සහල්</h3>
+      <p>ඔබට අවශ්‍ය සහල් වර්ගය සහ බර තෝරා පහසුවෙන් ඇණවුම් කරන්න.</p>
+    </div>
+
+    <div class="section-title">සහල් වර්ග (Rice Varieties)</div>
+    <div class="product-list" id="productList"></div>
+
+    <div class="cart-box">
+      <div class="cart-header">
+        <span>🛒 ඔබේ ඇණවුම (Order Cart)</span>
+        <span id="itemCount">0 items</span>
+      </div>
+      <div class="cart-items" id="cartItems">තවම කිසිවක් තෝරා නැත.</div>
+      <div class="cart-total">
+        <span>මුළු එකතුව:</span>
+        <span id="cartTotal">Rs. 0</span>
+      </div>
+      <button class="order-btn" onclick="placeOrder()">ඇණවුම තහවුරු කරන්න</button>
+      <div class="msg" id="orderMsg">✅ ඔබේ ඇණවුම සාර්ථකව සටහන් කරන ලදී! (Demo)</div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "රන් කීරි සම්බා (Keeri Samba)",
+        desc: "සුවඳවත්, මෘදු ගුණයෙන් යුත් විශේෂ සහල්",
+        pricePerKg: 260
+      },
+      {
+        id: 2,
+        name: "රන් සම්බා (Samba)",
+        desc: "දෛනික ආහාරයට වඩාත් ගැළපෙන පිරිසිදු සම්බා",
+        pricePerKg: 230
+      },
+      {
+        id: 3,
+        name: "රන් රතු කැකුළු / රතු සහල්",
+        desc: "පෝෂණ ගුණයෙන් ඉහළ ස්වභාවික රතු සහල්",
+        pricePerKg: 210
+      }
+    ];
+
+    const weights = [1, 5, 10, 25];
+    let cart = [];
+
+    function renderProducts() {
+      const container = document.getElementById("productList");
+      container.innerHTML = products
+        .map(
+          (p) => `
+          <div class="product-card">
+            <div class="product-top">
+              <div>
+                <div class="product-name">${p.name}</div>
+                <div class="product-desc">${p.desc}</div>
+              </div>
+              <div class="price-tag">Rs. ${p.pricePerKg}/kg</div>
+            </div>
+            <div class="controls">
+              <select id="weight-${p.id}">
+                ${weights
+                  .map((w) => `<option value="${w}">${w} kg (Rs. ${w * p.pricePerKg})</option>`)
+                  .join("")}
+              </select>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ එකතු කරන්න</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function addToCart(id) {
+      const product = products.find((p) => p.id === id);
+      const kg = parseInt(document.getElementById(`weight-${id}`).value, 10);
+      const subtotal = kg * product.pricePerKg;
+
+      cart.push({
+        name: product.name,
+        kg,
+        subtotal
+      });
+
+      document.getElementById("orderMsg").style.display = "none";
+      renderCart();
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+      const countEl = document.getElementById("itemCount");
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = "තවම කිසිවක් තෝරා නැත.";
+        totalEl.textContent = "Rs. 0";
+        countEl.textContent = "0 items";
+        return;
+      }
+
+      let total = 0;
+      itemsEl.innerHTML = cart
+        .map((item) => {
+          total += item.subtotal;
+          return `
+            <div class="cart-item">
+              <span>${item.name} (${item.kg}kg)</span>
+              <strong>Rs. ${item.subtotal.toLocaleString()}</strong>
+            </div>
+          `;
+        })
+        .join("");
+
+      totalEl.textContent = `Rs. ${total.toLocaleString()}`;
+      countEl.textContent = `${cart.length} item(s)`;
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        alert("කරුණාකර පළමුව සහල් වර්ගයක් තෝරන්න.");
+        return;
+      }
+      document.getElementById("orderMsg").style.display = "block";
+      cart = [];
+      renderCart();
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
